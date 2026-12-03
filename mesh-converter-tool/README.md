@@ -133,14 +133,14 @@ result = convert_geojson_to_mesh(geojson_dict, output_file="output.geojson")
 JIS 4th-level mesh codes are 9-digit integers with the following structure:
 
 ```
-LLLLOOOOQ
-├─LL: Latitude level 1 (00-99)
-├─OO: Longitude level 1 (00-99)
-├─L: Latitude level 2 (0-9)
-├─O: Longitude level 2 (0-9)
-├─L: Latitude level 3 (0-1)
-├─O: Longitude level 3 (0-1)
-└─Q: Quadrant (1-4)
+LLOOLOLOQ
+├─LL: Latitude level 1 (lat × 1.5)          2/3° steps
+├─OO: Longitude level 1 (lon − 100)         1° steps
+├─L: Latitude level 2 (0-7)                 1/12° steps
+├─O: Longitude level 2 (0-7)                1/8° steps
+├─L: Latitude level 3 (0-9)                 1/120° steps
+├─O: Longitude level 3 (0-9)                1/80° steps
+└─Q: Quadrant (1=SW, 2=SE, 3=NW, 4=NE)      1/240° × 1/160° cell
 ```
 
 Each mesh tile covers approximately 15"×22.5" (latitude × longitude).
@@ -148,8 +148,7 @@ Each mesh tile covers approximately 15"×22.5" (latitude × longitude).
 ## Requirements
 
 - Python 3.9+
-- shapely (for geometric operations)
-- numpy
+- shapely 2.0+ (for geometric operations)
 
 ## License
 

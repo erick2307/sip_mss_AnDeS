@@ -442,7 +442,7 @@ jq . your_file.geojson > /dev/null && echo "Valid JSON"
 ### Missing dependencies
 
 ```bash
-pip install shapely numpy
+pip install shapely
 ```
 
 ### Large output file

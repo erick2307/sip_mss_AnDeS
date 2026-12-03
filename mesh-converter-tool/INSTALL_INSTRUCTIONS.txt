@@ -108,8 +108,8 @@ A: Check that your GeoJSON:
    - Has closed polygon rings (first = last coordinate)
    - Has no self-intersecting edges
 
-Q: Missing dependencies (shapely, numpy)
-A: pip install shapely numpy
+Q: Missing dependencies (shapely)
+A: pip install shapely
 
 Q: Output file is too large
 A: Use --no-original flag to reduce size:

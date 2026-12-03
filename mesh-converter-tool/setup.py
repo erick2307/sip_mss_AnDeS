@@ -18,7 +18,6 @@ setup(
     py_modules=["mesh_converter"],
     install_requires=[
         "shapely>=2.0.0",
-        "numpy>=1.20.0",
     ],
     entry_points={
         "console_scripts": [

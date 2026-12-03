@@ -4,7 +4,7 @@ Converts between GeoJSON polygons and mesh-based GeoJSON representations.
 
 Mesh Level Structure:
 - Level 1: Each cell is 2/3° (lat) × 1° (lon), covering all of Japan (100×60)
-- Level 2: Each Level-1 divided into 12×8 grid = 96 cells per Level-1
+- Level 2: Each Level-1 divided into 8×8 grid = 64 cells per Level-1
 - Level 3: Each Level-2 divided into 10×10 grid = 100 cells per Level-2  
 - Level 4: Each Level-3 divided into 2×2 quadrants = 4 cells per Level-3
            Quadrant numbering: 1=SW, 2=SE, 3=NW, 4=NE
@@ -13,7 +13,7 @@ Mesh Code Format (9 digits):
   LLLLLLLLQ where:
     LL = lat_1 (00-59, range 0-45°N approximately)
     LL = lon_1 (00-99, range 100-145°E approximately)
-    L = lat_2 (0-11)
+    L = lat_2 (0-7)
     L = lon_2 (0-7)
     L = lat_3 (0-9)
     L = lon_3 (0-9)
@@ -21,18 +21,13 @@ Mesh Code Format (9 digits):
 """
 
 import json
+import math
 import sys
 from pathlib import Path
 from typing import Union, Optional
-import numpy as np
-from shapely.geometry import shape, box, mapping
-from shapely.ops import unary_union
-
-try:
-    import geopandas as gpd
-    HAS_GEOPANDAS = True
-except ImportError:
-    HAS_GEOPANDAS = False
+from shapely.geometry import shape, box
+from shapely.prepared import prep
+from shapely.validation import make_valid
 
 
 class MeshCodeError(Exception):
@@ -46,12 +41,12 @@ def jis_mesh4_polygon(mesh_id: Union[int, str]) -> dict:
     
     Mesh levels:
     - Level 1: 2/3° × 1° cells
-    - Level 2: 1/12° × 1/8° cells (12 × 8 = 96 per Level-1)
+    - Level 2: 1/12° × 1/8° cells (8 × 8 = 64 per Level-1)
     - Level 3: 1/120° × 1/80° cells (10 × 10 = 100 per Level-2)
     - Level 4: 1/240° × 1/160° cells (2 × 2 quadrants = 4 per Level-3)
     
     Args:
-        mesh_id: 9-digit JIS mesh code (e.g., 533963182)
+        mesh_id: 9-digit JIS mesh code (e.g., 533946114)
         
     Returns:
         dict: GeoJSON Polygon geometry
@@ -60,7 +55,7 @@ def jis_mesh4_polygon(mesh_id: Union[int, str]) -> dict:
         MeshCodeError: If mesh_id is invalid
     """
     code = f"{int(mesh_id):09d}"
-    if len(code) != 9 or code[-1] not in "1234":
+    if len(code) != 9 or code[-1] not in "1234" or code[4] > "7" or code[5] > "7":
         raise MeshCodeError(f"Invalid fourth-level JIS mesh ID: {mesh_id}")
 
     # Parse mesh code into components
@@ -72,42 +67,14 @@ def jis_mesh4_polygon(mesh_id: Union[int, str]) -> dict:
     lon_3 = int(code[7])
     quadrant = int(code[8])
 
-    # Level 1 cell bounds (2/3° × 1°)
-    south = lat_1 * (2/3)
-    west = 100 + lon_1
-    
-    # Level 2 subdivision
-    # lat_2 ranges 0-11, lon_2 ranges 0-7
-    south += lat_2 * (2/3) / 12  # = (2/3) / 12 = 1/18 degrees per level-2 step
-    west += lon_2 * 1.0 / 8      # = 1 / 8 degrees per level-2 step
-    
-    # Level 3 subdivision: empirically determined from actual mesh file
-    # lat_3 ranges 0-9, lon_3 ranges 0-9
-    # Each increment = 1/120 degrees (longitude) and 1/120 degrees (latitude)
-    south += lat_3 * 1.0 / 120  # = 1 / 120 degrees per level-3 step
-    west += lon_3 * 1.0 / 80     # = 1 / 80 degrees per level-3 step
-    
-    # Level 4: 2×2 quadrants per Level-3
-    # Cell height = 1 / 240 degrees (from empirical observation: 20.00 to 20.00416667)
-    # Cell width = 1 / 160 degrees
-    cell_height = 1.0 / 240
-    cell_width = 1.0 / 160
-    
-    # Quadrant position (1=SW, 2=SE, 3=NW, 4=NE)
-    if quadrant in (3, 4):  # North quadrants (3=NW, 4=NE)
-        lat_offset = cell_height
-    else:  # South quadrants (1=SW, 2=SE)
-        lat_offset = 0
-        
-    if quadrant in (2, 4):  # East quadrants (2=SE, 4=NE)
-        lon_offset = cell_width
-    else:  # West quadrants (1=SW, 3=NW)
-        lon_offset = 0
-    
-    south += lat_offset
-    west += lon_offset
-    north = south + cell_height
-    east = west + cell_width
+    # Work in level-4 grid units (1/240° lat, 1/160° lon) to avoid float drift
+    row = lat_1 * 160 + lat_2 * 20 + lat_3 * 2 + (1 if quadrant in (3, 4) else 0)
+    col = lon_1 * 160 + lon_2 * 20 + lon_3 * 2 + (1 if quadrant in (2, 4) else 0)
+
+    south = row / 240
+    north = (row + 1) / 240
+    west = 100 + col / 160
+    east = 100 + (col + 1) / 160
     
     return {
         "type": "Polygon",
@@ -118,17 +85,25 @@ def jis_mesh4_polygon(mesh_id: Union[int, str]) -> dict:
     }
 
 
-def polygon_to_mesh_codes(polygon_geom: dict, margin: float = 0.0, mesh_file: Optional[str] = None) -> list[int]:
+def _mesh4_code(row: int, col: int) -> int:
+    """Build a 4th-level mesh code from global level-4 row/column indices."""
+    lat_1, r = divmod(row, 160)
+    lat_2, r = divmod(r, 20)
+    lat_3, q_lat = divmod(r, 2)
+    lon_1, c = divmod(col, 160)
+    lon_2, c = divmod(c, 20)
+    lon_3, q_lon = divmod(c, 2)
+    quadrant = 1 + 2 * q_lat + q_lon
+    return int(f"{lat_1:02d}{lon_1:02d}{lat_2}{lon_2}{lat_3}{lon_3}{quadrant}")
+
+
+def polygon_to_mesh_codes(polygon_geom: dict, margin: float = 0.0) -> list[int]:
     """
     Find all 4th-level JIS mesh codes that intersect a polygon.
-    
-    Uses spatial intersection if mesh_file is provided (accurate for large areas).
-    Falls back to algorithmic generation if mesh_file is None (slower for large areas).
     
     Args:
         polygon_geom: GeoJSON polygon geometry
         margin: Extra margin in degrees to expand search area (default: 0.0)
-        mesh_file: Path to japan_mesh4_CRS84.geojson for spatial intersection (optional)
         
     Returns:
         list: Sorted list of intersecting mesh codes
@@ -142,57 +117,20 @@ def polygon_to_mesh_codes(polygon_geom: dict, margin: float = 0.0, mesh_file: Op
         raise MeshCodeError(f"Invalid polygon geometry: {e}")
     
     if not poly.is_valid:
-        raise MeshCodeError("Polygon is not valid")
+        # Repair self-intersections etc. instead of dropping the polygon
+        poly = make_valid(poly)
+        if poly.is_empty:
+            raise MeshCodeError("Polygon is not valid and could not be repaired")
     
-    # Try spatial intersection if mesh_file is provided
-    if mesh_file and HAS_GEOPANDAS:
-        try:
-            return _mesh_codes_via_spatial_intersection(poly, mesh_file)
-        except Exception as e:
-            print(f"Warning: Spatial intersection failed ({e}), falling back to algorithmic generation", 
-                  file=sys.stderr)
-    
-    # Fall back to algorithmic generation
     return _mesh_codes_via_algorithmic_generation(poly, margin)
-
-
-def _mesh_codes_via_spatial_intersection(poly, mesh_file: str) -> list[int]:
-    """
-    Extract mesh codes using spatial intersection with a pre-computed mesh file.
-    Much more accurate for large polygons but requires the mesh file.
-    
-    Uses spatial indexing to only load the relevant mesh tiles for efficiency.
-    """
-    if not HAS_GEOPANDAS:
-        raise MeshCodeError("GeoPandas is required for spatial intersection. Install with: pip install geopandas")
-    
-    mesh_file_path = Path(mesh_file)
-    if not mesh_file_path.exists():
-        raise MeshCodeError(f"Mesh file not found: {mesh_file}")
-    
-    try:
-        # Instead of loading the entire 2.1GB file, load a small sample first to understand structure
-        # Then perform spatial intersection more efficiently
-        bounds = poly.bounds
-        
-        # For now, fall back to algorithmic since spatial intersection on 2.1GB file is too slow
-        # This is a known limitation
-        raise MeshCodeError("Full spatial intersection is too slow for large mesh files. Using algorithmic generation instead.")
-        
-    except MeshCodeError:
-        raise
-    except Exception as e:
-        raise MeshCodeError(f"Spatial intersection error: {e}")
 
 
 def _mesh_codes_via_algorithmic_generation(poly, margin: float = 0.0) -> list[int]:
     """
-    Find mesh codes by algorithmically checking mesh grid against polygon.
+    Find mesh codes by scanning the level-4 grid cells within the polygon bounds.
     
-    Uses the correct JIS mesh hierarchy:
-    - Level 2: 12×8 grid per Level-1
-    - Level 3: 10×10 grid per Level-2
-    - Level 4: 2×2 quadrants per Level-3
+    Cells are indexed by global row (1/240° lat) and column (1/160° lon from 100°E),
+    which map directly onto the JIS hierarchy (8×8 level-2, 10×10 level-3, 2×2 level-4).
     """
     # Get bounds with margin
     minx, miny, maxx, maxy = poly.bounds
@@ -201,74 +139,37 @@ def _mesh_codes_via_algorithmic_generation(poly, margin: float = 0.0) -> list[in
     maxx += margin
     maxy += margin
     
-    # JIS mesh covers Japan roughly 100-145°E, 20-45°N
+    # JIS mesh covers Japan roughly 100-145°E, 20-46°N
     minx = max(minx, 100)
     maxx = min(maxx, 145)
     miny = max(miny, 20)
-    maxy = min(maxy, 45)
+    maxy = min(maxy, 46)
     
     if minx >= maxx or miny >= maxy:
         return []
     
+    search = poly.buffer(margin) if margin > 0 else poly
+    prepared = prep(search)
+    
+    row_min = int(math.floor(miny * 240)) - 1
+    row_max = int(math.floor(maxy * 240)) + 1
+    col_min = int(math.floor((minx - 100) * 160)) - 1
+    col_max = int(math.floor((maxx - 100) * 160)) + 1
+    
     mesh_codes = []
+    for row in range(row_min, row_max + 1):
+        south = row / 240
+        north = (row + 1) / 240
+        # Skip whole rows that miss the polygon
+        if not prepared.intersects(box(minx, south, maxx, north)):
+            continue
+        for col in range(col_min, col_max + 1):
+            west = 100 + col / 160
+            east = 100 + (col + 1) / 160
+            if prepared.intersects(box(west, south, east, north)):
+                mesh_codes.append(_mesh4_code(row, col))
     
-    # Level 1: Each cell is 2/3° (lat) × 1° (lon)
-    lat_1_min = max(0, int(miny / (2/3)))
-    lat_1_max = min(100, int(maxy / (2/3)) + 1)
-    lon_1_min = max(0, int((minx - 100)))
-    lon_1_max = min(100, int((maxx - 100)) + 1)
-    
-    for lat_1 in range(lat_1_min, lat_1_max):
-        for lon_1 in range(lon_1_min, lon_1_max):
-            # Calculate this level-1 cell's bounds
-            cell_south = lat_1 * (2/3)
-            cell_west = 100 + lon_1
-            cell_north = cell_south + 2/3
-            cell_east = cell_west + 1
-            
-            # Quick check: does this level-1 cell intersect our polygon?
-            cell_box = box(cell_west, cell_south, cell_east, cell_north)
-            if not poly.intersects(cell_box):
-                continue
-            
-            # Level 2: 12×8 grid per Level-1
-            for lat_2 in range(12):
-                for lon_2 in range(8):
-                    # Level 2 cell bounds
-                    l2_west = cell_west + (lon_2 * 1.0 / 8)
-                    l2_east = l2_west + (1.0 / 8)
-                    l2_south = cell_south + (lat_2 * (2/3) / 12)
-                    l2_north = l2_south + ((2/3) / 12)
-                    
-                    l2_box = box(l2_west, l2_south, l2_east, l2_north)
-                    if not poly.intersects(l2_box):
-                        continue
-                    
-                    # Level 3: 10×10 grid per Level-2
-                    for lat_3 in range(10):
-                        for lon_3 in range(10):
-                            # Level 3 cell bounds
-                            l3_west = l2_west + (lon_3 * (1.0 / 8) / 10)
-                            l3_east = l3_west + ((1.0 / 8) / 10)
-                            l3_south = l2_south + (lat_3 * ((2/3) / 12) / 10)
-                            l3_north = l3_south + (((2/3) / 12) / 10)
-                            
-                            l3_box = box(l3_west, l3_south, l3_east, l3_north)
-                            if not poly.intersects(l3_box):
-                                continue
-                            
-                            # Level 4: 2×2 quadrants per Level-3
-                            for quadrant in range(1, 5):
-                                mesh_id = int(f"{lat_1:02d}{lon_1:02d}{lat_2}{lon_2}{lat_3}{lon_3}{quadrant}")
-                                
-                                try:
-                                    mesh_poly = shape(jis_mesh4_polygon(mesh_id))
-                                    if poly.intersects(mesh_poly):
-                                        mesh_codes.append(mesh_id)
-                                except MeshCodeError:
-                                    continue
-    
-    return sorted(list(set(mesh_codes)))
+    return sorted(set(mesh_codes))
 
 
 def convert_geojson_to_mesh(
@@ -276,7 +177,6 @@ def convert_geojson_to_mesh(
     output_file: Optional[Union[str, Path]] = None,
     margin: float = 0.0,
     include_original: bool = True,
-    mesh_file: Optional[str] = None,
 ) -> dict:
     """
     Convert GeoJSON polygon(s) to mesh-based GeoJSON.
@@ -286,8 +186,6 @@ def convert_geojson_to_mesh(
         output_file: Path to save output GeoJSON (optional)
         margin: Extra margin in degrees to expand search area
         include_original: Include original polygon in output
-        mesh_file: Path to japan_mesh4_CRS84.geojson for spatial intersection (optional)
-                   If provided and geopandas is available, will use accurate spatial intersection
         
     Returns:
         dict: GeoJSON FeatureCollection with mesh features
@@ -345,7 +243,7 @@ def convert_geojson_to_mesh(
         all_mesh_codes = []
         for poly in polygons:
             try:
-                mesh_codes = polygon_to_mesh_codes(poly, margin=margin, mesh_file=mesh_file)
+                mesh_codes = polygon_to_mesh_codes(poly, margin=margin)
                 all_mesh_codes.extend(mesh_codes)
             except MeshCodeError as e:
                 print(f"Warning: Skipping feature {feature_idx}: {e}", file=sys.stderr)
@@ -444,21 +342,8 @@ Examples:
         help="Exclude original polygon from output",
     )
     
-    parser.add_argument(
-        "--mesh-file",
-        help="Path to japan_mesh4_CRS84.geojson for accurate spatial intersection (optional)",
-    )
-    
     args = parser.parse_args()
-    
-    # Try default mesh file location if not specified
-    mesh_file_arg = args.mesh_file
-    if not mesh_file_arg:
-        default_path = "/Volumes/Pegasus32/japan/mesh/japan_mesh4_CRS84.geojson"
-        if Path(default_path).exists():
-            print(f"Found default mesh file: {default_path}", file=sys.stderr)
-            mesh_file_arg = default_path
-    
+
     # Determine output file
     output_file = args.output
     if not output_file:
@@ -471,7 +356,6 @@ Examples:
             output_file=output_file,
             margin=args.margin,
             include_original=not args.no_original,
-            mesh_file=mesh_file_arg,
         )
         print(f"\n✓ Conversion complete!")
     except MeshCodeError as e:
