@@ -1,0 +1,23 @@
+#!/usr/bin/env python3
+"""
+Standalone script version for using mesh_converter without installation.
+
+Usage:
+    python mesh_converter_standalone.py input.geojson -o output.geojson
+    
+Or with the installed package:
+    convert2mesh input.geojson -o output.geojson
+"""
+
+import sys
+from pathlib import Path
+
+# Add current directory to path to import mesh_converter module
+current_dir = Path(__file__).parent
+if current_dir not in sys.path:
+    sys.path.insert(0, str(current_dir))
+
+from mesh_converter import main
+
+if __name__ == "__main__":
+    main()

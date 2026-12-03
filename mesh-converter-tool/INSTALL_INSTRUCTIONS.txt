@@ -1,0 +1,139 @@
+================================================================================
+MESH CONVERTER - INSTALLATION & USAGE GUIDE
+================================================================================
+
+WHAT IS THIS?
+  A command-line tool to convert GeoJSON polygons into mesh-based GeoJSON
+  with JIS 4th-level mesh codes embedded in the features.
+
+QUICK START (copy & paste):
+  cd /Users/erick/Documents/GitHub/sip_mss_AnDeS/mesh-converter-tool
+  pip install -e .
+  convert2mesh your_polygon.geojson -o output.geojson
+
+THAT'S IT! Now you can use from anywhere:
+  convert2mesh input.geojson -o output.geojson
+
+================================================================================
+BASIC USAGE
+================================================================================
+
+Command syntax:
+  convert2mesh INPUT [OPTIONS]
+
+Examples:
+  # Basic conversion
+  convert2mesh polygon.geojson -o mesh_output.geojson
+  
+  # Mesh tiles only (exclude original)
+  convert2mesh polygon.geojson --no-original
+  
+  # Auto-generate output name
+  convert2mesh polygon.geojson
+  
+  # Expand search area by 0.01 degrees
+  convert2mesh polygon.geojson --margin 0.01
+
+Options:
+  -o, --output PATH        Output file (default: input_meshed.geojson)
+  --margin FLOAT          Margin in degrees (default: 0.0)
+  --no-original           Exclude original polygon from output
+  -h, --help              Show help message
+
+================================================================================
+INSTALLATION OPTIONS
+================================================================================
+
+Option 1: Global Installation (RECOMMENDED)
+  cd /Users/erick/Documents/GitHub/sip_mss_AnDeS/mesh-converter-tool
+  pip install -e .
+  
+  Then use 'convert2mesh' from anywhere
+
+Option 2: Direct Script Usage (No installation)
+  cd /Users/erick/Documents/GitHub/sip_mss_AnDeS/mesh-converter-tool
+  python mesh_converter.py your_file.geojson -o output.geojson
+  
+  Or use the wrapper:
+  ./convert2mesh your_file.geojson -o output.geojson
+
+Option 3: Python Module Import
+  import sys
+  sys.path.insert(0, '/path/to/mesh-converter-tool')
+  from mesh_converter import convert_geojson_to_mesh
+  
+  result = convert_geojson_to_mesh("polygon.geojson", "output.geojson")
+
+================================================================================
+TEST THE INSTALLATION
+================================================================================
+
+cd /Users/erick/Documents/GitHub/sip_mss_AnDeS/mesh-converter-tool
+convert2mesh test_input.geojson -o test_output.geojson
+
+Expected output:
+  ✓ Saved: test_output.geojson
+    Features: 33 total
+    Mesh tiles: 32
+  ✓ Conversion complete!
+
+================================================================================
+UNDERSTANDING THE OUTPUT
+================================================================================
+
+Output is a GeoJSON FeatureCollection with:
+
+1. Original Polygon Feature (by default)
+   - Properties include: "feature_type": "original"
+   - Shows mesh_count (number of intersecting tiles)
+
+2. Mesh Tile Features (one per intersecting mesh)
+   - Properties include: "feature_type": "mesh", "mesh_id": XXXXXXXXX
+   - Each is a small polygon (~0.5 km × 0.5 km)
+
+You can filter in GIS software or with jq:
+  jq '.features[] | select(.properties.feature_type == "mesh")' output.geojson
+
+================================================================================
+TROUBLESHOOTING
+================================================================================
+
+Q: "convert2mesh: command not found"
+A: Reinstall the package:
+   pip install -e /Users/erick/Documents/GitHub/sip_mss_AnDeS/mesh-converter-tool
+
+Q: "Invalid polygon error"
+A: Check that your GeoJSON:
+   - Has coordinates in [longitude, latitude] order
+   - Has closed polygon rings (first = last coordinate)
+   - Has no self-intersecting edges
+
+Q: Missing dependencies (shapely, numpy)
+A: pip install shapely numpy
+
+Q: Output file is too large
+A: Use --no-original flag to reduce size:
+   convert2mesh large.geojson --no-original
+
+================================================================================
+DOCUMENTATION
+================================================================================
+
+README.md        - Complete feature documentation
+QUICKSTART.md    - Quick reference examples
+USAGE.md         - Comprehensive API & usage guide
+
+================================================================================
+FILE LOCATION
+================================================================================
+
+Installation directory:
+  /Users/erick/Documents/GitHub/sip_mss_AnDeS/mesh-converter-tool/
+
+Main files:
+  - mesh_converter.py    (main module)
+  - setup.py            (installation config)
+  - requirements.txt    (dependencies)
+  - convert2mesh        (executable wrapper)
+
+================================================================================

@@ -1,0 +1,1193 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Test Region - Kyoto Area",
+        "description": "A test polygon covering part of Kyoto",
+        "feature_type": "original",
+        "mesh_count": 32
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              135.75,
+              35.0
+            ],
+            [
+              135.85,
+              35.0
+            ],
+            [
+              135.85,
+              35.1
+            ],
+            [
+              135.75,
+              35.1
+            ],
+            [
+              135.75,
+              35.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Test Region - Kyoto Area",
+        "description": "A test polygon covering part of Kyoto",
+        "mesh_id": 523546001,
+        "feature_type": "mesh"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              135.75,
+              35.0
+            ],
+            [
+              135.75625,
+              35.0
+            ],
+            [
+              135.75625,
+              35.00416666666667
+            ],
+            [
+              135.75,
+              35.00416666666667
+            ],
+            [
+              135.75,
+              35.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Test Region - Kyoto Area",
+        "description": "A test polygon covering part of Kyoto",
+        "mesh_id": 523546002,
+        "feature_type": "mesh"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              135.75625,
+              35.0
+            ],
+            [
+              135.7625,
+              35.0
+            ],
+            [
+              135.7625,
+              35.00416666666667
+            ],
+            [
+              135.75625,
+              35.00416666666667
+            ],
+            [
+              135.75625,
+              35.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Test Region - Kyoto Area",
+        "description": "A test polygon covering part of Kyoto",
+        "mesh_id": 523546003,
+        "feature_type": "mesh"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              135.75,
+              35.00416666666667
+            ],
+            [
+              135.75625,
+              35.00416666666667
+            ],
+            [
+              135.75625,
+              35.00833333333334
+            ],
+            [
+              135.75,
+              35.00833333333334
+            ],
+            [
+              135.75,
+              35.00416666666667
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Test Region - Kyoto Area",
+        "description": "A test polygon covering part of Kyoto",
+        "mesh_id": 523546004,
+        "feature_type": "mesh"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              135.75625,
+              35.00416666666667
+            ],
+            [
+              135.7625,
+              35.00416666666667
+            ],
+            [
+              135.7625,
+              35.00833333333334
+            ],
+            [
+              135.75625,
+              35.00833333333334
+            ],
+            [
+              135.75625,
+              35.00416666666667
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Test Region - Kyoto Area",
+        "description": "A test polygon covering part of Kyoto",
+        "mesh_id": 523546011,
+        "feature_type": "mesh"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              135.7625,
+              35.0
+            ],
+            [
+              135.76874999999998,
+              35.0
+            ],
+            [
+              135.76874999999998,
+              35.00416666666667
+            ],
+            [
+              135.7625,
+              35.00416666666667
+            ],
+            [
+              135.7625,
+              35.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Test Region - Kyoto Area",
+        "description": "A test polygon covering part of Kyoto",
+        "mesh_id": 523546012,
+        "feature_type": "mesh"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              135.76874999999998,
+              35.0
+            ],
+            [
+              135.77499999999998,
+              35.0
+            ],
+            [
+              135.77499999999998,
+              35.00416666666667
+            ],
+            [
+              135.76874999999998,
+              35.00416666666667
+            ],
+            [
+              135.76874999999998,
+              35.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Test Region - Kyoto Area",
+        "description": "A test polygon covering part of Kyoto",
+        "mesh_id": 523546013,
+        "feature_type": "mesh"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              135.7625,
+              35.00416666666667
+            ],
+            [
+              135.76874999999998,
+              35.00416666666667
+            ],
+            [
+              135.76874999999998,
+              35.00833333333334
+            ],
+            [
+              135.7625,
+              35.00833333333334
+            ],
+            [
+              135.7625,
+              35.00416666666667
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Test Region - Kyoto Area",
+        "description": "A test polygon covering part of Kyoto",
+        "mesh_id": 523546014,
+        "feature_type": "mesh"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              135.76874999999998,
+              35.00416666666667
+            ],
+            [
+              135.77499999999998,
+              35.00416666666667
+            ],
+            [
+              135.77499999999998,
+              35.00833333333334
+            ],
+            [
+              135.76874999999998,
+              35.00833333333334
+            ],
+            [
+              135.76874999999998,
+              35.00416666666667
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Test Region - Kyoto Area",
+        "description": "A test polygon covering part of Kyoto",
+        "mesh_id": 523546101,
+        "feature_type": "mesh"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              135.75,
+              35.00833333333333
+            ],
+            [
+              135.75625,
+              35.00833333333333
+            ],
+            [
+              135.75625,
+              35.0125
+            ],
+            [
+              135.75,
+              35.0125
+            ],
+            [
+              135.75,
+              35.00833333333333
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Test Region - Kyoto Area",
+        "description": "A test polygon covering part of Kyoto",
+        "mesh_id": 523546102,
+        "feature_type": "mesh"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              135.75625,
+              35.00833333333333
+            ],
+            [
+              135.7625,
+              35.00833333333333
+            ],
+            [
+              135.7625,
+              35.0125
+            ],
+            [
+              135.75625,
+              35.0125
+            ],
+            [
+              135.75625,
+              35.00833333333333
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Test Region - Kyoto Area",
+        "description": "A test polygon covering part of Kyoto",
+        "mesh_id": 523546103,
+        "feature_type": "mesh"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              135.75,
+              35.0125
+            ],
+            [
+              135.75625,
+              35.0125
+            ],
+            [
+              135.75625,
+              35.01666666666667
+            ],
+            [
+              135.75,
+              35.01666666666667
+            ],
+            [
+              135.75,
+              35.0125
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Test Region - Kyoto Area",
+        "description": "A test polygon covering part of Kyoto",
+        "mesh_id": 523546104,
+        "feature_type": "mesh"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              135.75625,
+              35.0125
+            ],
+            [
+              135.7625,
+              35.0125
+            ],
+            [
+              135.7625,
+              35.01666666666667
+            ],
+            [
+              135.75625,
+              35.01666666666667
+            ],
+            [
+              135.75625,
+              35.0125
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Test Region - Kyoto Area",
+        "description": "A test polygon covering part of Kyoto",
+        "mesh_id": 523546111,
+        "feature_type": "mesh"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              135.7625,
+              35.00833333333333
+            ],
+            [
+              135.76874999999998,
+              35.00833333333333
+            ],
+            [
+              135.76874999999998,
+              35.0125
+            ],
+            [
+              135.7625,
+              35.0125
+            ],
+            [
+              135.7625,
+              35.00833333333333
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Test Region - Kyoto Area",
+        "description": "A test polygon covering part of Kyoto",
+        "mesh_id": 523546112,
+        "feature_type": "mesh"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              135.76874999999998,
+              35.00833333333333
+            ],
+            [
+              135.77499999999998,
+              35.00833333333333
+            ],
+            [
+              135.77499999999998,
+              35.0125
+            ],
+            [
+              135.76874999999998,
+              35.0125
+            ],
+            [
+              135.76874999999998,
+              35.00833333333333
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Test Region - Kyoto Area",
+        "description": "A test polygon covering part of Kyoto",
+        "mesh_id": 523546113,
+        "feature_type": "mesh"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              135.7625,
+              35.0125
+            ],
+            [
+              135.76874999999998,
+              35.0125
+            ],
+            [
+              135.76874999999998,
+              35.01666666666667
+            ],
+            [
+              135.7625,
+              35.01666666666667
+            ],
+            [
+              135.7625,
+              35.0125
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Test Region - Kyoto Area",
+        "description": "A test polygon covering part of Kyoto",
+        "mesh_id": 523546114,
+        "feature_type": "mesh"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              135.76874999999998,
+              35.0125
+            ],
+            [
+              135.77499999999998,
+              35.0125
+            ],
+            [
+              135.77499999999998,
+              35.01666666666667
+            ],
+            [
+              135.76874999999998,
+              35.01666666666667
+            ],
+            [
+              135.76874999999998,
+              35.0125
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Test Region - Kyoto Area",
+        "description": "A test polygon covering part of Kyoto",
+        "mesh_id": 523556001,
+        "feature_type": "mesh"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              135.75,
+              35.08333333333333
+            ],
+            [
+              135.75625,
+              35.08333333333333
+            ],
+            [
+              135.75625,
+              35.0875
+            ],
+            [
+              135.75,
+              35.0875
+            ],
+            [
+              135.75,
+              35.08333333333333
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Test Region - Kyoto Area",
+        "description": "A test polygon covering part of Kyoto",
+        "mesh_id": 523556002,
+        "feature_type": "mesh"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              135.75625,
+              35.08333333333333
+            ],
+            [
+              135.7625,
+              35.08333333333333
+            ],
+            [
+              135.7625,
+              35.0875
+            ],
+            [
+              135.75625,
+              35.0875
+            ],
+            [
+              135.75625,
+              35.08333333333333
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Test Region - Kyoto Area",
+        "description": "A test polygon covering part of Kyoto",
+        "mesh_id": 523556003,
+        "feature_type": "mesh"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              135.75,
+              35.0875
+            ],
+            [
+              135.75625,
+              35.0875
+            ],
+            [
+              135.75625,
+              35.09166666666667
+            ],
+            [
+              135.75,
+              35.09166666666667
+            ],
+            [
+              135.75,
+              35.0875
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Test Region - Kyoto Area",
+        "description": "A test polygon covering part of Kyoto",
+        "mesh_id": 523556004,
+        "feature_type": "mesh"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              135.75625,
+              35.0875
+            ],
+            [
+              135.7625,
+              35.0875
+            ],
+            [
+              135.7625,
+              35.09166666666667
+            ],
+            [
+              135.75625,
+              35.09166666666667
+            ],
+            [
+              135.75625,
+              35.0875
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Test Region - Kyoto Area",
+        "description": "A test polygon covering part of Kyoto",
+        "mesh_id": 523556011,
+        "feature_type": "mesh"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              135.7625,
+              35.08333333333333
+            ],
+            [
+              135.76874999999998,
+              35.08333333333333
+            ],
+            [
+              135.76874999999998,
+              35.0875
+            ],
+            [
+              135.7625,
+              35.0875
+            ],
+            [
+              135.7625,
+              35.08333333333333
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Test Region - Kyoto Area",
+        "description": "A test polygon covering part of Kyoto",
+        "mesh_id": 523556012,
+        "feature_type": "mesh"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              135.76874999999998,
+              35.08333333333333
+            ],
+            [
+              135.77499999999998,
+              35.08333333333333
+            ],
+            [
+              135.77499999999998,
+              35.0875
+            ],
+            [
+              135.76874999999998,
+              35.0875
+            ],
+            [
+              135.76874999999998,
+              35.08333333333333
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Test Region - Kyoto Area",
+        "description": "A test polygon covering part of Kyoto",
+        "mesh_id": 523556013,
+        "feature_type": "mesh"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              135.7625,
+              35.0875
+            ],
+            [
+              135.76874999999998,
+              35.0875
+            ],
+            [
+              135.76874999999998,
+              35.09166666666667
+            ],
+            [
+              135.7625,
+              35.09166666666667
+            ],
+            [
+              135.7625,
+              35.0875
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Test Region - Kyoto Area",
+        "description": "A test polygon covering part of Kyoto",
+        "mesh_id": 523556014,
+        "feature_type": "mesh"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              135.76874999999998,
+              35.0875
+            ],
+            [
+              135.77499999999998,
+              35.0875
+            ],
+            [
+              135.77499999999998,
+              35.09166666666667
+            ],
+            [
+              135.76874999999998,
+              35.09166666666667
+            ],
+            [
+              135.76874999999998,
+              35.0875
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Test Region - Kyoto Area",
+        "description": "A test polygon covering part of Kyoto",
+        "mesh_id": 523556101,
+        "feature_type": "mesh"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              135.75,
+              35.09166666666666
+            ],
+            [
+              135.75625,
+              35.09166666666666
+            ],
+            [
+              135.75625,
+              35.09583333333333
+            ],
+            [
+              135.75,
+              35.09583333333333
+            ],
+            [
+              135.75,
+              35.09166666666666
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Test Region - Kyoto Area",
+        "description": "A test polygon covering part of Kyoto",
+        "mesh_id": 523556102,
+        "feature_type": "mesh"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              135.75625,
+              35.09166666666666
+            ],
+            [
+              135.7625,
+              35.09166666666666
+            ],
+            [
+              135.7625,
+              35.09583333333333
+            ],
+            [
+              135.75625,
+              35.09583333333333
+            ],
+            [
+              135.75625,
+              35.09166666666666
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Test Region - Kyoto Area",
+        "description": "A test polygon covering part of Kyoto",
+        "mesh_id": 523556103,
+        "feature_type": "mesh"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              135.75,
+              35.09583333333333
+            ],
+            [
+              135.75625,
+              35.09583333333333
+            ],
+            [
+              135.75625,
+              35.1
+            ],
+            [
+              135.75,
+              35.1
+            ],
+            [
+              135.75,
+              35.09583333333333
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Test Region - Kyoto Area",
+        "description": "A test polygon covering part of Kyoto",
+        "mesh_id": 523556104,
+        "feature_type": "mesh"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              135.75625,
+              35.09583333333333
+            ],
+            [
+              135.7625,
+              35.09583333333333
+            ],
+            [
+              135.7625,
+              35.1
+            ],
+            [
+              135.75625,
+              35.1
+            ],
+            [
+              135.75625,
+              35.09583333333333
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Test Region - Kyoto Area",
+        "description": "A test polygon covering part of Kyoto",
+        "mesh_id": 523556111,
+        "feature_type": "mesh"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              135.7625,
+              35.09166666666666
+            ],
+            [
+              135.76874999999998,
+              35.09166666666666
+            ],
+            [
+              135.76874999999998,
+              35.09583333333333
+            ],
+            [
+              135.7625,
+              35.09583333333333
+            ],
+            [
+              135.7625,
+              35.09166666666666
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Test Region - Kyoto Area",
+        "description": "A test polygon covering part of Kyoto",
+        "mesh_id": 523556112,
+        "feature_type": "mesh"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              135.76874999999998,
+              35.09166666666666
+            ],
+            [
+              135.77499999999998,
+              35.09166666666666
+            ],
+            [
+              135.77499999999998,
+              35.09583333333333
+            ],
+            [
+              135.76874999999998,
+              35.09583333333333
+            ],
+            [
+              135.76874999999998,
+              35.09166666666666
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Test Region - Kyoto Area",
+        "description": "A test polygon covering part of Kyoto",
+        "mesh_id": 523556113,
+        "feature_type": "mesh"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              135.7625,
+              35.09583333333333
+            ],
+            [
+              135.76874999999998,
+              35.09583333333333
+            ],
+            [
+              135.76874999999998,
+              35.1
+            ],
+            [
+              135.7625,
+              35.1
+            ],
+            [
+              135.7625,
+              35.09583333333333
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Test Region - Kyoto Area",
+        "description": "A test polygon covering part of Kyoto",
+        "mesh_id": 523556114,
+        "feature_type": "mesh"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              135.76874999999998,
+              35.09583333333333
+            ],
+            [
+              135.77499999999998,
+              35.09583333333333
+            ],
+            [
+              135.77499999999998,
+              35.1
+            ],
+            [
+              135.76874999999998,
+              35.1
+            ],
+            [
+              135.76874999999998,
+              35.09583333333333
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

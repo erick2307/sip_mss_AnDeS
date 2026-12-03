@@ -1,0 +1,24 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Test Region - Kyoto Area",
+        "description": "A test polygon covering part of Kyoto"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [135.75, 35.00],
+            [135.85, 35.00],
+            [135.85, 35.10],
+            [135.75, 35.10],
+            [135.75, 35.00]
+          ]
+        ]
+      }
+    }
+  ]
+}
